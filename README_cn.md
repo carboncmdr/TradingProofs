@@ -10,7 +10,7 @@
 
 # TradingProofs
 
-用 **Lean 4 + Mathlib** 把 [trading-agent](https://github.com/xhqing/trading-agent) 的交易数学做成机器可验证的证明——这些数学决定每笔交易能动用多少资金。
+用 **Lean 4 + Mathlib** 把 [trading-agent](https://github.com/carboncmdr/trading-agent) 的交易数学做成机器可验证的证明——这些数学决定每笔交易能动用多少资金。
 
 ## 为什么做这个
 
@@ -21,7 +21,7 @@ trading-agent 每笔按笔前权益的固定比例下注（`Mᵢ = f·Wᵢ₋₁
 - `∏(1 + f·Rᵢ) ≤ (1 + f·EV)ⁿ` 只在渐近意义下成立，对每个有限的 `n` 并不成立；
 - 「超过两倍凯利必然缩水」在离散两结果模型里**不成立**——有具体数值反例（`p ≈ 0.104`、`R_W ≈ 17.7`、`|R_L| ≈ 0.05` 时 `g(2f*) ≈ +0.24 > 0`），必须改写成带条件的或渐近形式的命题。
 
-源推导文档在 trading-agent 仓库：[notes/cumulative-return-derivation.md](https://github.com/xhqing/trading-agent/blob/main/notes/cumulative-return-derivation.md)；两处评审发现的边界问题已在文档修订（2026-10-11）。
+源推导文档在 trading-agent 仓库：[notes/cumulative-return-derivation.md](https://github.com/carboncmdr/trading-agent/blob/main/notes/cumulative-return-derivation.md)；两处评审发现的边界问题已在文档修订（2026-10-11）。
 
 ## 进展（0.1.0）
 
@@ -42,7 +42,7 @@ trading-agent 每笔按笔前权益的固定比例下注（`Mᵢ = f·Wᵢ₋₁
 ## 构建
 
 ```bash
-git clone https://github.com/xhqing/TradingProofs.git
+git clone https://github.com/carboncmdr/TradingProofs.git
 cd TradingProofs
 lake exe cache get   # 拉取 Mathlib 预编译产物
 lake build
@@ -60,6 +60,6 @@ lake build
 
 ## 版权与署名
 
-Copyright (c) 2026 xhqing and contributors。基于 [MIT License](LICENSE.md) 发布。
+Copyright (c) 2026 carboncmdr and contributors。基于 [MIT License](LICENSE.md) 发布。
 
-署名：使用或引用本项目时，请保留版权声明并注明来源：[TradingProofs](https://github.com/xhqing/TradingProofs)。
+署名：使用或引用本项目时，请保留版权声明并注明来源：[TradingProofs](https://github.com/carboncmdr/TradingProofs)。

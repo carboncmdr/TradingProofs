@@ -10,7 +10,7 @@
 
 # TradingProofs
 
-Machine-checked proofs, in **Lean 4 + Mathlib**, of the trading math behind [trading-agent](https://github.com/xhqing/trading-agent) — the compounding and position-sizing formulas that decide how much capital each trade may risk.
+Machine-checked proofs, in **Lean 4 + Mathlib**, of the trading math behind [trading-agent](https://github.com/carboncmdr/trading-agent) — the compounding and position-sizing formulas that decide how much capital each trade may risk.
 
 ## Why this exists
 
@@ -21,7 +21,7 @@ The first review round (2026-10-11) already surfaced two claims that are not lit
 - `∏(1 + f·Rᵢ) ≤ (1 + f·EV)ⁿ` holds only asymptotically, not term-by-term for every finite `n`;
 - "over-betting beyond twice Kelly always shrinks" is **false** in the discrete two-outcome model — there is an explicit numerical counterexample (`g(2f*) ≈ +0.24 > 0` for `p ≈ 0.104, R_W ≈ 17.7, |R_L| ≈ 0.05`), so it has to become a conditional or asymptotic statement.
 
-The source derivation is [notes/cumulative-return-derivation.md](https://github.com/xhqing/trading-agent/blob/main/notes/cumulative-return-derivation.md) in the trading-agent repository; both review findings have been corrected there (2026-10-11).
+The source derivation is [notes/cumulative-return-derivation.md](https://github.com/carboncmdr/trading-agent/blob/main/notes/cumulative-return-derivation.md) in the trading-agent repository; both review findings have been corrected there (2026-10-11).
 
 ## Status (0.1.0)
 
@@ -42,7 +42,7 @@ The full human-readable derivation — every proven result written out with LaTe
 ## Build
 
 ```bash
-git clone https://github.com/xhqing/TradingProofs.git
+git clone https://github.com/carboncmdr/TradingProofs.git
 cd TradingProofs
 lake exe cache get   # prebuilt Mathlib oleans
 lake build
@@ -60,6 +60,6 @@ The toolchain is pinned in `lean-toolchain`, Mathlib in `lake-manifest.json`. CI
 
 ## License & Attribution
 
-Copyright (c) 2026 xhqing and contributors. Released under the [MIT License](LICENSE.md).
+Copyright (c) 2026 carboncmdr and contributors. Released under the [MIT License](LICENSE.md).
 
-Attribution: if you use or reference this project, please keep the copyright notice and credit the source: [TradingProofs](https://github.com/xhqing/TradingProofs).
+Attribution: if you use or reference this project, please keep the copyright notice and credit the source: [TradingProofs](https://github.com/carboncmdr/TradingProofs).

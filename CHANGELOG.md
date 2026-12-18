@@ -9,6 +9,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### 变更（会话角色术语改为 projLeader / projWorker，2026-12-18）
+
+- **为什么改**：全局规则 2026-12-18 重命名并拆分了会话角色——`subLeader` 改名 **`projLeader`**（子项目主工作区 main），原笼统的 `Worker` 拆成 `agentWorker`（Agent 项目 worktree）与 **`projWorker`**（子项目 worktree）；子项目会话按 `<项目名>-projLeader` / `<项目名>-projWorker` 命名，不用负责人名字。本项目 `AGENTS.md` 的角色段还停在旧名，与新口径对不上。
+- **改了什么**：`AGENTS.md`「你的角色」节改写——主工作区 main 分支由 `subLeader` 改为 `projLeader`（旧名保留在括号里便于对照），非 main 分支 worktree 由 `Worker` 改为 `projWorker`，边界句同步换名并补一句「trading-agent 自己的 worktree 是 agentWorker，不是 projWorker」；规则索引表的「团队通用规则」行改为 agentLeader / projLeader / agentWorker / projWorker 分工。纯文档术语更新，不涉 Lean 源码、工具链与 CI。
+- **回归风险**：无。无代码 / 配置改动。
+
 ### 变更（会话角色口径改为 agentLeader / subLeader / Worker 三级）
 
 - **为什么改**：2026-11-25 用户重新定义全团队 Leader / Worker 分工，由「Agent 项目根会话 = Leader、子项目会话 = Worker」的两级改为按「cwd 所在项目 + 当前分支」判定的三级：本项目主工作区 main = subLeader（只管自身项目：local main 快进、从自身 main 建删 worktree、派 Worker、合并自身 PR、发自身版本、回收 Worker）、本项目非 main 分支 worktree = Worker（只干当前 worktree 的活）；全局口径见 `~/.pi/agent/AGENTS.md`「Leader / Worker 的定义」节与 `~/.pi/agent/docs/agents-registry.md` 第 5 条。
